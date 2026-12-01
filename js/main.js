@@ -172,7 +172,7 @@ class MainScene extends Phaser.Scene {
 		const brickCount = this.brickGroup.countActive();
 
 		this.powerupGroup.clear(true, true);
-		for (let i = 0; i < brickCount / 4; i++) {
+		for (let i = 0; i < brickCount / 5; i++) {
 			let type = (((-1) ** i) + 1) / 2;
 			if (i > brickCount * 0.1) { type = 0; }
 			const powerup = new Powerup(this, 0, 0, type, this.powerupGroup);
@@ -197,6 +197,9 @@ class MainScene extends Phaser.Scene {
 	loadNextLevel() {
 		this.playing = false;
 		this.cache.json.remove('level');
+
+		this.score += Math.trunc(this.clearTimer.getRemainingSeconds()) * 40;
+		this.registry.set('score', this.score);
 
 		if (this.level === MAX_LEVEL) {
 			const element = this.add.dom(this.scale.width / 2, this.scale.height / 2).createFromCache('result');
@@ -240,9 +243,6 @@ class MainScene extends Phaser.Scene {
 			this.registry.set('score', 0);
 		} else {
 			this.registry.values.level++;
-
-			this.score += Math.trunc(this.clearTimer.getRemainingSeconds()) * 50;
-			this.registry.set('score', this.score);
 			this.scene.restart();
 		}
 	}
@@ -256,7 +256,7 @@ class MainScene extends Phaser.Scene {
 
 		if (disabled) {
 			const rand = Math.trunc(Math.random() * 2);
-			if (this.powerupGroup.countActive(false) + rand > this.brickGroup.countActive() / 4) {
+			if (this.powerupGroup.countActive(false) + rand > this.brickGroup.countActive() / 5) {
 				if (this.powerupGroup.getFirstDead()) {
 					this.powerupGroup.getFirstDead().startFall(brick.x, brick.y);
 				}
