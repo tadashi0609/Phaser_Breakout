@@ -223,6 +223,14 @@ class MainScene extends Phaser.Scene {
 						}
 
 						scores.sort((a, b) => b.score - a.score);
+
+						if (scores.length > 100) {
+							const lowScores = scores.slice(10);
+							lowScores.sort((a, b) => b.date - a.date);
+							lowScores.shift();
+							scores = scores.slice(0, 10).concat(lowScores);
+						}
+
 						for (let i = 0; i < scores.length; i++) {
 							scores[i].rank = i + 1;
 						}
