@@ -30,7 +30,7 @@ class MainScene extends Phaser.Scene {
 	playing = false;
 	startText;
 
-	textStyle = { font: '22px ui-serif', fill: '#0095dd'};
+	textStyle = { fontSize: '22px', fontFamily: 'Arial, Helvetica, sans-serif', fill: '#0095dd'};
 	timerConfig = { delay: 30000, paused: true };
 
 	constructor() {
