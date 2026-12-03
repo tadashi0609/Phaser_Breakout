@@ -31,7 +31,7 @@ class MainScene extends Phaser.Scene {
 	startText;
 
 	textStyle = { fontSize: '22px', fontFamily: 'Arial, Helvetica, sans-serif', fill: '#0095dd'};
-	timerConfig = { delay: 30000, paused: true };
+	timerConfig = { delay: 40000, paused: true };
 
 	constructor() {
 		super({ key: 'main' });
@@ -198,7 +198,7 @@ class MainScene extends Phaser.Scene {
 		this.playing = false;
 		this.cache.json.remove('level');
 
-		this.score += Math.trunc(this.clearTimer.getRemainingSeconds()) * 40;
+		this.score += Math.trunc(this.clearTimer.getRemainingSeconds()) * 30;
 		this.registry.set('score', this.score);
 
 		if (this.level === MAX_LEVEL) {
