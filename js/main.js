@@ -70,7 +70,7 @@ class MainScene extends Phaser.Scene {
 		this.physics.world.checkCollision.down = false;
 		this.physics.world.setBounds(0, 25, this.scale.width, this.scale.height - 25);
 
-		this.paddle = new Paddle(this, this.scale.width / 2, this.scale.height - 70);
+		this.paddle = new Paddle(this, this.scale.width / 2, this.scale.height - 60);
 
 		this.scoreText = this.add.text(
 			5, 5,
