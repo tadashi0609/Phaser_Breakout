@@ -222,15 +222,16 @@ class MainScene extends Phaser.Scene {
 							scores = [{ rank: 0, score: score, name: inputText, date: date }];
 						}
 
-						scores.sort((a, b) => b.score - a.score);
-
-						if (scores.length > 100) {
-							const lowScores = scores.slice(10);
-							lowScores.sort((a, b) => b.date - a.date);
-							lowScores.shift();
-							scores = scores.slice(0, 10).concat(lowScores);
+						const MAX_RECORD_COUNT = 100;
+						const KEEP_RECORD_RANK = 10;
+						if (scores.length > MAX_RECORD_COUNT) {
+							scores.sort((a, b) => b.score - a.score);
+							const lowwerScores = scores.slice(0, KEEP_RECORD_RANK);
+							lowwerScores.sort((a, b) => a.date - b.date);
+							scores = scores.slice(0, MAX_RECORD_COUNT).concat(lowwerScores.slice(MAX_RECORD_COUNT - KEEP_RECORD_RANK));
 						}
 
+						scores.sort((a, b) => b.score - a.score);
 						for (let i = 0; i < scores.length; i++) {
 							scores[i].rank = i + 1;
 						}
